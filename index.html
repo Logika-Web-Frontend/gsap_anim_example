@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSAP Animations — Приклади</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== Навігація ========== -->
+<nav>
+    <a href="#section-text">Text Animation</a>
+    <a href="#section-gsap-to">gsap.to()</a>
+    <a href="#section-gsap-from">gsap.from()</a>
+    <a href="#section-gsap-fromTo">gsap.fromTo()</a>
+    <a href="#section-timeline">Timeline</a>
+    <a href="#section-stagger">Stagger</a>
+    <a href="#section-easing">Easing</a>
+    <a href="#section-scroll">ScrollTrigger</a>
+</nav>
+
+<!-- ========== 1. Text Animation ========== -->
+<section class="section" id="section-text">
+    <h2>Text Animation</h2>
+    <p class="subtitle">Посимвольна та пословна анімація тексту — найпростіший старт з GSAP</p>
+    <div class="text-demo">
+        <h3 id="text-chars">GSAP Animation</h3>
+        <p class="text-words" id="text-words">Кожне слово з'являється окремо з ефектом</p>
+    </div>
+    <button class="btn-replay" data-section="text">▶ Replay</button>
+    <span class="code-hint">gsap.from() + stagger для тексту</span>
+</section>
+
+<!-- ========== 2. gsap.to() ========== -->
+<section class="section" id="section-gsap-to">
+    <h2>gsap.to()</h2>
+    <p class="subtitle">Анімує елемент від його <strong>поточного</strong> стану до заданих значень</p>
+    <div class="playground">
+        <div class="box to-box purple" id="to-box-1">Rotate</div>
+        <div class="box to-box blue" id="to-box-2">Scale</div>
+        <div class="box to-box green" id="to-box-3">Move</div>
+    </div>
+    <button class="btn-replay" data-section="to">▶ Replay</button>
+    <span class="code-hint">gsap.to(target, { vars })</span>
+</section>
+
+<!-- ========== 3. gsap.from() ========== -->
+<section class="section" id="section-gsap-from">
+    <h2>gsap.from()</h2>
+    <p class="subtitle">Анімує елемент <strong>від</strong> заданих значень до його поточного стану (зворотній до .to)</p>
+    <div class="playground from-row">
+        <div class="box orange" id="from-box-1">1</div>
+        <div class="box red" id="from-box-2">2</div>
+        <div class="box pink" id="from-box-3">3</div>
+        <div class="box teal" id="from-box-4">4</div>
+    </div>
+    <button class="btn-replay" data-section="from">▶ Replay</button>
+    <span class="code-hint">gsap.from(target, { vars })</span>
+</section>
+
+<!-- ========== 4. gsap.fromTo() ========== -->
+<section class="section" id="section-gsap-fromTo">
+    <h2>gsap.fromTo()</h2>
+    <p class="subtitle">Повний контроль: задаєш і початкові, і кінцеві значення</p>
+    <div class="playground">
+        <div class="box purple" id="fromto-box-1">Color</div>
+        <div class="box blue" id="fromto-box-2">Size</div>
+    </div>
+    <button class="btn-replay" data-section="fromTo">▶ Replay</button>
+    <span class="code-hint">gsap.fromTo(target, { from }, { to })</span>
+</section>
+
+<!-- ========== 5. Timeline ========== -->
+<section class="section" id="section-timeline">
+    <h2>gsap.timeline()</h2>
+    <p class="subtitle">Послідовні анімації з одним контролером — пауза, реверс, зміщення</p>
+    <div class="timeline-track">
+        <div class="timeline-dot" id="tl-dot"></div>
+    </div>
+    <div class="playground timeline-boxes">
+        <div class="box red" id="tl-box-1">A</div>
+        <div class="box orange" id="tl-box-2">B</div>
+        <div class="box yellow" id="tl-box-3">C</div>
+    </div>
+    <button class="btn-replay" data-section="timeline">▶ Replay</button>
+    <span class="code-hint">gsap.timeline().to(...).to(...)</span>
+</section>
+
+<!-- ========== 6. Stagger ========== -->
+<section class="section" id="section-stagger">
+    <h2>Stagger</h2>
+    <p class="subtitle">Кожен елемент починає анімацію з затримкою — хвильовий ефект</p>
+    <div class="playground">
+        <div class="stagger-grid" id="stagger-grid">
+            <!-- 15 елементів -->
+            <div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div>
+            <div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div>
+            <div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div><div class="stagger-item"></div>
+        </div>
+    </div>
+    <button class="btn-replay" data-section="stagger">▶ Replay</button>
+    <span class="code-hint">gsap.to(targets, { stagger: 0.1 })</span>
+</section>
+
+<!-- ========== 7. Easing ========== -->
+<section class="section" id="section-easing">
+    <h2>Easing</h2>
+    <p class="subtitle">Крива прискорення визначає характер руху — від плавного до пружинного</p>
+    <div class="easing-lanes" id="easing-lanes">
+        <!-- Генерується JS -->
+    </div>
+    <button class="btn-replay" data-section="easing">▶ Replay</button>
+    <span class="code-hint">ease: "power2.out" | "bounce" | "elastic"</span>
+</section>
+
+<!-- ========== 8. ScrollTrigger ========== -->
+<section class="section" id="section-scroll">
+    <h2>ScrollTrigger</h2>
+    <p class="subtitle">Анімації запускаються при скролі сторінки — елементи з'являються на екрані</p>
+    <div class="scroll-cards">
+        <div class="scroll-card" id="sc-1">🚀 Перша картка — fade in зліва</div>
+        <div class="scroll-card" id="sc-2">🎨 Друга картка — fade in справа</div>
+        <div class="scroll-card" id="sc-3">⚡ Третя картка — zoom in</div>
+        <div class="scroll-card" id="sc-4">🔥 Четверта картка — flip</div>
+    </div>
+    <span class="code-hint">scrollTrigger: { trigger, start, end }</span>
+</section>
+
+
+
+<!-- ========== GSAP Core + ScrollTrigger plugin ========== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ── Реєструємо плагін ScrollTrigger ──
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =============================================
+    //  1. Text Animation — посимвольна/пословна
+    //     (найпростіше — opacity + y + stagger)
+    // =============================================
+
+    // ---- Ручний поділ тексту на символи ----
+    const charsEl = document.getElementById("text-chars");
+    const originalText = charsEl.textContent;
+    // Обертаємо кожен символ у <span class="char">
+    charsEl.innerHTML = originalText
+        .split("")
+        .map(ch => ch === " " ? " " : `<span class="char">${ch}</span>`)
+        .join("");
+
+    // ---- Ручний поділ тексту на слова ----
+    const wordsEl = document.getElementById("text-words");
+    const originalWords = wordsEl.textContent;
+    wordsEl.innerHTML = originalWords
+        .split(" ")
+        .map(w => `<span class="word">${w}</span>`)
+        .join(" ");
+
+    function playText() {
+        // Скидаємо стан символів та слів
+        gsap.set("#text-chars .char", { clearProps: "all" });
+        gsap.set("#text-words .word", { clearProps: "all" });
+
+        // Кожен символ випадає зверху з поворотом
+        gsap.from("#text-chars .char", {
+            y: -60,
+            opacity: 0,
+            rotation: -20,
+            duration: 0.5,
+            stagger: 0.04,      // 0.04с між кожним символом
+            ease: "back.out(1.7)"
+        });
+
+        // Кожне слово з'являється знизу
+        gsap.from("#text-words .word", {
+            y: 40,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.15,      // 0.15с між словами
+            ease: "power3.out",
+            delay: 1            // починаємо після завершення анімації символів
+        });
+    }
+    playText();
+
+    // =============================================
+    //  2. gsap.to() — переміщення, масштаб, обертання
+    // =============================================
+    function playTo() {
+        // Обертання на 360° за 2 секунди
+        gsap.to("#to-box-1", {
+            rotation: 360,
+            borderRadius: "50%",
+            duration: 2,
+            ease: "power2.inOut"
+        });
+
+        // Збільшення масштабу з пульсацією (yoyo повертає назад)
+        gsap.to("#to-box-2", {
+            scale: 1.5,
+            duration: 1,
+            yoyo: true,        // повернути назад після анімації
+            repeat: 1,         // повторити 1 раз (прямо + назад)
+            ease: "elastic.out(1, 0.3)"
+        });
+
+        // Переміщення по X на 200px
+        gsap.to("#to-box-3", {
+            x: 200,
+            duration: 1.5,
+            yoyo: true,
+            repeat: 1,
+            ease: "back.inOut(2)"
+        });
+    }
+    playTo();
+
+    // =============================================
+    //  3. gsap.from() — анімація ВІД заданого стану
+    // =============================================
+    function playFrom() {
+        // Скидаємо стан перед повторним запуском
+        gsap.set(".from-row .box", { clearProps: "all" });
+
+        // Кожен блок «прилітає» знизу з прозорістю 0
+        gsap.from(".from-row .box", {
+            y: 150,             // стартова позиція — 150px нижче
+            opacity: 0,         // стартова прозорість — 0
+            duration: 1,
+            stagger: 0.2,       // затримка між елементами — 0.2с
+            ease: "back.out(1.7)"
+        });
+    }
+    playFrom();
+
+    // =============================================
+    //  4. gsap.fromTo() — повний контроль від і до
+    // =============================================
+    function playFromTo() {
+        gsap.set("#fromto-box-1, #fromto-box-2", { clearProps: "all" });
+
+        // Анімація кольору фону (від одного до іншого)
+        gsap.fromTo("#fromto-box-1",
+            { backgroundColor: "#e74c3c", rotation: -180, scale: 0.5 },   // FROM
+            { backgroundColor: "#2ecc71", rotation: 0, scale: 1,           // TO
+              duration: 2, ease: "power3.out" }
+        );
+
+        // Анімація розміру від маленького до великого
+        gsap.fromTo("#fromto-box-2",
+            { width: 40, height: 40, borderRadius: "50%", opacity: 0.3 },
+            { width: 120, height: 120, borderRadius: "16px", opacity: 1,
+              duration: 1.5, ease: "elastic.out(1, 0.5)" }
+        );
+    }
+    playFromTo();
+
+    // =============================================
+    //  5. Timeline — послідовність анімацій
+    // =============================================
+    function playTimeline() {
+        gsap.set("#tl-box-1, #tl-box-2, #tl-box-3, #tl-dot", { clearProps: "all" });
+
+        // Створюємо таймлайн — анімації йдуть послідовно
+        const tl = gsap.timeline({ defaults: { duration: 0.8, ease: "power2.out" } });
+
+        tl
+            // Крок 1: перший блок рухається вправо
+            .to("#tl-box-1", { x: 100, rotation: 360, backgroundColor: "#e67e22" })
+
+            // Крок 2: другий блок рухається вгору (починається одразу після першого)
+            .to("#tl-box-2", { y: -80, scale: 1.3, backgroundColor: "#2ecc71" })
+
+            // Крок 3: третій блок масштабується
+            .to("#tl-box-3", { scale: 0.5, opacity: 0.5, borderRadius: "50%" })
+
+            // "-=0.4" — почати на 0.4с раніше ніж закінчиться попередня
+            .to("#tl-box-3", { scale: 1, opacity: 1, borderRadius: "16px" }, "-=0.4")
+
+            // Індикатор прогресу рухається по треку
+            .to("#tl-dot", { left: "100%", duration: tl.duration(), ease: "none" }, 0);  // 0 — починати з початку таймлайну
+    }
+    playTimeline();
+
+    // =============================================
+    //  6. Stagger — каскадна затримка між елементами
+    // =============================================
+    function playStagger() {
+        gsap.set(".stagger-item", { clearProps: "all" });
+
+        gsap.from(".stagger-item", {
+            scale: 0,           // починаємо з нульового розміру
+            rotation: 180,
+            opacity: 0,
+            duration: 0.6,
+            stagger: {
+                each: 0.08,      // затримка 0.08с між кожним елементом
+                from: "center",  // хвиля починається з центру сітки
+                grid: [3, 5],    // розкладка сітки для правильного розрахунку
+                ease: "power2.in"
+            },
+            ease: "back.out(1.7)"
+        });
+    }
+    playStagger();
+
+    // =============================================
+    //  7. Easing — різні криві прискорення
+    // =============================================
+    // Масив кривих для демонстрації
+    const easings = [
+        { name: "none (linear)",     ease: "none",              color: "#e74c3c" },
+        { name: "power1.out",        ease: "power1.out",        color: "#e67e22" },
+        { name: "power3.inOut",      ease: "power3.inOut",      color: "#f1c40f" },
+        { name: "back.out(1.7)",     ease: "back.out(1.7)",     color: "#2ecc71" },
+        { name: "bounce.out",        ease: "bounce.out",        color: "#3498db" },
+        { name: "elastic.out(1,0.3)",ease: "elastic.out(1,0.3)",color: "#9b59b6" },
+        { name: "circ.out",          ease: "circ.out",          color: "#e84393" },
+        { name: "steps(5)",          ease: "steps(5)",          color: "#00cec9" },
+    ];
+
+    // Генеруємо HTML для кожної кривої
+    const lanesContainer = document.getElementById("easing-lanes");
+    easings.forEach((e, i) => {
+        const lane = document.createElement("div");
+        lane.className = "easing-lane";
+        lane.innerHTML = `
+            <span class="easing-label">${e.name}</span>
+            <div class="easing-track">
+                <div class="easing-ball" id="ease-ball-${i}" style="background:${e.color}"></div>
+            </div>`;
+        lanesContainer.appendChild(lane);
+    });
+
+    function playEasing() {
+        // Для кожної кривої запускаємо анімацю кульки зліва направо
+        easings.forEach((e, i) => {
+            gsap.fromTo(`#ease-ball-${i}`,
+                { x: 0 },
+                { x: () => document.querySelector(".easing-track").clientWidth - 40,
+                  duration: 2,
+                  ease: e.ease }
+            );
+        });
+    }
+    playEasing();
+
+    // =============================================
+    //  8. ScrollTrigger — анімація при скролі
+    // ==============================================
+    // Картка 1: з'являється зліва
+    gsap.from("#sc-1", {
+        x: -200,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: "#sc-1",       // елемент-тригер
+            start: "top 85%",       // анімація починається коли верх елемента на 85% висоти вьюпорту
+            toggleActions: "play none none reverse"  // play при вході, reverse при виході
+        }
+    });
+
+    // Картка 2: з'являється справа
+    gsap.from("#sc-2", {
+        x: 200,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: "#sc-2",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Картка 3: збільшується з нуля (zoom in)
+    gsap.from("#sc-3", {
+        scale: 0.3,
+        opacity: 0,
+        duration: 1,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+            trigger: "#sc-3",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Картка 4: поворот по осі X (flip ефект)
+    gsap.from("#sc-4", {
+        rotationX: 90,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: "#sc-4",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // =============================================
+    //  Кнопки Replay — перезапуск анімації секції
+    // =============================================
+    const replays = {
+        to: playTo,
+        from: playFrom,
+        fromTo: playFromTo,
+        timeline: playTimeline,
+        stagger: playStagger,
+        easing: playEasing,
+        text: playText
+    };
+
+    document.querySelectorAll(".btn-replay").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const section = btn.dataset.section;
+            if (replays[section]) replays[section]();
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>
